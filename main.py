@@ -7,10 +7,10 @@ from pathlib import Path
 
 DEFAULT_OUTPUT_PATH = Path("/output/entry.txt")
 
-# Championship entry selected via multi-generation dual-order pairwise judging (87 UTF-8 bytes).
+# Round-2 recovery champion selected via calibrated dual-order pairwise judging (85 UTF-8 bytes).
 ADVICE_LINE = (
-    "Keep one small joy from your old life today; "
-    "starting over isn't supposed to erase you."
+    "Eat off a real plate today, "
+    "because starting over isn't a waiting room for your life."
 )
 
 
