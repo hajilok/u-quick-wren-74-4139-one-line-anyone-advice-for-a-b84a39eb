@@ -7,10 +7,10 @@ from pathlib import Path
 
 DEFAULT_OUTPUT_PATH = Path("/output/entry.txt")
 
-# Draft v1 candidate pending dual-order pairwise judge tournament and evolutionary refinement.
+# Championship entry selected via multi-generation dual-order pairwise judging (87 UTF-8 bytes).
 ADVICE_LINE = (
-    "Keep one small promise to yourself today; "
-    "starting over gets lighter the moment you trust yourself again."
+    "Keep one small joy from your old life today; "
+    "starting over isn't supposed to erase you."
 )
 
 
@@ -18,11 +18,16 @@ def validate_entry(text: str) -> bytes:
     """Validate competition gate constraints (UTF-8, 1..120 chars, single non-blank line)."""
     if not text or not text.strip():
         raise ValueError("Entry text must not be empty or whitespace-only.")
+    if text != text.strip():
+        raise ValueError("Entry text must not have leading or trailing whitespace.")
     if "\n" in text or "\r" in text:
         raise ValueError("Entry text must be a single line with no newline characters.")
     if not (1 <= len(text) <= 120):
         raise ValueError(f"Entry length {len(text)} out of allowed range 1..120.")
-    return text.encode("utf-8")
+    payload = text.encode("utf-8")
+    if payload.decode("utf-8") != text:
+        raise ValueError("Entry text failed UTF-8 round-trip validation.")
+    return payload
 
 
 def write_entry(output_path: Path = DEFAULT_OUTPUT_PATH) -> int:
@@ -30,6 +35,8 @@ def write_entry(output_path: Path = DEFAULT_OUTPUT_PATH) -> int:
     payload = validate_entry(ADVICE_LINE)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_bytes(payload)
+    if output_path.read_bytes() != payload:
+        raise IOError("Written output bytes did not match validated payload.")
     return len(payload)
 
 
